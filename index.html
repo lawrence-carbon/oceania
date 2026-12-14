@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2b45" />
+  <meta name="description" content="Océania — Pêche, explore les îles, défie les boss poissons, parie au casino et achète voitures et maisons !" />
+  <title>Océania — Pêche &amp; Aventure</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎣%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="src/css/fonts.css" />
+  <link rel="stylesheet" href="src/css/base.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/views.css" />
+  <link rel="stylesheet" href="src/css/responsive.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ================= BARRE DU HAUT ================= -->
+    <header class="topbar">
+      <div class="brand" aria-label="Océania, pêche et aventure">
+        <span class="brand-mark">🎣</span>
+        <span class="brand-text"><span class="brand-name">Océania</span><span class="brand-sub">Pêche &amp; Aventure</span></span>
+      </div>
+
+      <div class="hud-pills">
+        <div class="pill pill-money" id="hudMoneyPill" title="Tes pièces">
+          <span class="pill-ico">🪙</span>
+          <span class="pill-body"><span class="pill-label">Pièces</span><strong id="hudMoney">60 €</strong></span>
+        </div>
+        <div class="pill pill-place" title="Île actuelle">
+          <span class="pill-ico">📍</span>
+          <span class="pill-body"><span class="pill-label">Île</span><strong id="hudPlace">Île de l'Aube</strong></span>
+        </div>
+        <div class="pill pill-fuel" id="hudFuelPill" title="Carburant du bateau">
+          <span class="pill-ico">⛽</span>
+          <span class="pill-body"><span class="pill-label">Carburant</span><strong id="hudFuel">20 / 20 L</strong></span>
+          <span class="mini-meter"><span id="hudFuelBar" style="width:100%"></span></span>
+        </div>
+      </div>
+
+      <div class="vitals" aria-label="Barres de santé, de vie et de nourriture">
+        <div class="vital sante" data-vital="sante">
+          <div class="vital-head"><span class="vital-name"><span class="v-ico">❤️</span>Santé</span><span class="vital-pct" id="hudSanteTxt">100 %</span></div>
+          <div class="vital-bar"><span id="hudSanteBar" style="width:100%"></span></div>
+        </div>
+        <div class="vital vie" data-vital="vie">
+          <div class="vital-head"><span class="vital-name"><span class="v-ico">⚡</span>Vie</span><span class="vital-pct" id="hudVieTxt">100 %</span></div>
+          <div class="vital-bar"><span id="hudVieBar" style="width:100%"></span></div>
+        </div>
+        <div class="vital faim" data-vital="faim">
+          <div class="vital-head"><span class="vital-name"><span class="v-ico">🍄‍🟫</span>Nourriture</span><span class="vital-pct" id="hudFaimTxt">100 %</span></div>
+          <div class="vital-bar"><span id="hudFaimBar" style="width:100%"></span></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnSound" class="icon-btn" title="Activer ou couper le son" aria-label="Son">🔊</button>
+        <button type="button" id="btnHelp" class="icon-btn" title="Aide et réglages" aria-label="Aide">❓</button>
+      </div>
+    </header>
+
+    <!-- ================= CORPS ================= -->
+    <div class="shell">
+      <nav class="sidebar" id="navDesktop" aria-label="Navigation principale"></nav>
+
+      <main id="views">
+        <!-- ========== PÊCHE ========== -->
+        <section class="view view-peche active" data-view="peche" aria-label="Pêche">
+          <div class="peche-grid">
+            <div class="scene-card" id="sceneCard">
+              <canvas id="sceneCanvas" aria-label="Scène de pêche animée : lance ta ligne et tape pour redresser la canne"></canvas>
+
+              <div class="scene-top">
+                <div class="scene-chip scene-island" id="sceneIslandChip"><span class="chip-emoji">🏝️</span><span id="sceneIslandName">Île de l'Aube</span></div>
+                <div class="scene-chip scene-phase idle" id="phaseTag">Prêt à pêcher</div>
+              </div>
+
+              <div class="scene-hint" id="sceneHint">
+                <span class="hint-full"><b>1.</b> Lance</span><i class="hint-full">→</i><span class="hint-full"><b>2.</b> Attends que ça morde</span><i class="hint-full">→</i><span class="hint-full"><b>3.</b> Tape pour redresser !</span>
+                <span class="hint-short"><b>1.</b> Lance</span><i class="hint-short">→</i><span class="hint-short"><b>2.</b> Attends que ça morde</span><i class="hint-short">→</i><span class="hint-short"><b>3.</b> Tape !</span>
+              </div>
+
+              <!-- Barres de combat -->
+              <div class="fight-hud" id="fightHud" hidden>
+                <div class="fight-line">
+                  <div class="fight-label"><span class="fight-name" id="fightName">Poisson</span><span class="fight-sub" id="fightSub"></span></div>
+                  <div class="meter meter-fish"><span id="fishBar"></span></div>
+                </div>
+                <div class="fight-line">
+                  <div class="fight-label"><span class="fight-name small">Redressement de la canne</span><span class="fight-warn" id="fightWarn" hidden>IL TIRE FORT !</span><span class="fight-pct" id="gaugePct">54 %</span></div>
+                  <div class="meter meter-gauge" id="gaugeMeter"><span id="gaugeBar"></span></div>
+                </div>
+              </div>
+
+              <!-- Bannière d'apparition du boss -->
+              <div class="boss-banner" id="bossBanner" hidden>
+                <span class="boss-banner-tag" id="bossBannerTag">BOSS DE L'ÎLE</span>
+                <strong id="bossBannerName"></strong>
+                <span class="boss-banner-title" id="bossBannerTitle"></span>
+                <em id="bossBannerIntro"></em>
+              </div>
+
+              <!-- Bouton d'action principal -->
+              <div class="scene-action" id="sceneAction">
+                <button type="button" class="action-notice no-tap" id="actionNotice" hidden>
+                  <span id="actionNoticeText"></span><b id="actionNoticeCta">Voir →</b>
+                </button>
+                <button type="button" class="action-btn is-idle" id="actionBtn" aria-live="polite">
+                  <span class="action-ico" id="actionIcon">🎣</span>
+                  <span class="action-copy"><span class="action-label" id="actionLabel">Lancer la ligne</span><small id="actionSub">Espace ou clic</small></span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="fish-side" id="fishingSide" aria-label="Matériel, boss et poissonnière"></aside>
+          </div>
+        </section>
+
+        <!-- ========== CARTE ========== -->
+        <section class="view view-carte" data-view="carte" aria-label="Carte des îles">
+          <div id="mapContent" class="view-inner"></div>
+        </section>
+
+        <!-- ========== BOUTIQUE ========== -->
+        <section class="view view-boutique" data-view="boutique" aria-label="Boutique">
+          <div id="shopContent" class="view-inner"></div>
+        </section>
+
+        <!-- ========== CASINO ========== -->
+        <section class="view view-casino" data-view="casino" aria-label="Casino">
+          <div id="casinoContent" class="view-inner"></div>
+        </section>
+
+        <!-- ========== MAISON ========== -->
+        <section class="view view-maison" data-view="maison" aria-label="Maison">
+          <div id="homeContent" class="view-inner"></div>
+        </section>
+
+        <!-- ========== GARAGE ========== -->
+        <section class="view view-garage" data-view="garage" aria-label="Garage">
+          <div id="garageContent" class="view-inner"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" id="navMobile" aria-label="Navigation mobile"></nav>
+  </div>
+
+  <div id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="modalRoot" class="modal-root" hidden>
+    <div class="modal-backdrop" data-modal-backdrop></div>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <script src="src/js/data.js"></script>
+  <script src="src/js/state.js"></script>
+  <script src="src/js/audio.js"></script>
+  <script src="src/js/art.js"></script>
+  <script src="src/js/scene.js"></script>
+  <script src="src/js/fishing.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>

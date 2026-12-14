@@ -1,0 +1,288 @@
+/* ============================================================
+   OCÉANIA — Adaptation aux écrans (PC, tablette, téléphone)
+   ============================================================ */
+
+/* ---------- Écrans moyens : ordinateur portable ---------- */
+@media (max-width: 1260px) {
+  .topbar { gap: 10px; padding: 10px 16px 10px 14px; }
+  .brand-name { font-size: 24px; }
+  .brand-sub { font-size: 9px; letter-spacing: 1.2px; }
+  .hud-pills { gap: 6px; }
+  .pill { padding-right: 10px; }
+  .pill-money { min-width: 110px; }
+  .pill-place { max-width: 192px; }
+  .pill-place strong { font-size: 15.5px; }
+  .pill-fuel { min-width: 138px; }
+  .vitals { gap: 8px; max-width: 340px; }
+  .peche-grid { grid-template-columns: minmax(0, 1fr) 332px; gap: 12px; }
+  .side-stack .panel { padding: 13px 13px 12px; }
+  .boss-art { width: 112px; height: 84px; }
+  .boss-art canvas { width: 112px !important; height: 84px !important; }
+  .boss-info strong { font-size: 16.5px; }
+}
+
+@media (max-width: 1280px) {
+  :root { --topbar-h: auto; }
+  .topbar { flex-wrap: wrap; row-gap: 7px; padding: 8px 16px 9px; }
+  .brand { flex: 0 0 auto; }
+  .hud-pills { order: 2; margin-left: auto; }
+  .top-actions { order: 3; }
+  .vitals { order: 10; flex: 1 1 100%; max-width: none; margin-left: 0; gap: 12px; }
+  .vital { max-width: none; }
+  .shell { padding-top: 8px; }
+}
+
+/* Sur les largeurs intermédiaires, la colonne Maison est étroite : on empile les 3 barres. */
+@media (max-width: 1260px) and (min-width: 981px) {
+  .vitals-big { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tablette : la pêche s'empile ---------- */
+@media (max-width: 980px) {
+  .map-layout, .home-layout, .casino-layout { grid-template-columns: minmax(0, 1fr); }
+  .casino-layout .bet-panel { order: -1; }
+  .bet-fish-list { max-height: 300px; }
+  .wheel-ring { width: min(320px, 70vw); }
+  .garage-hero { grid-template-columns: minmax(200px, .72fr) minmax(0, 1.28fr); }
+
+  .view-peche.active { overflow-y: auto; overflow-x: hidden; }
+  .peche-grid {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding: 2px 4px 22px;
+    gap: 13px;
+  }
+  .scene-card { height: clamp(400px, 62vh, 620px); min-height: 400px; }
+  .fish-side { overflow: visible; padding: 0 2px 8px; }
+  .side-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .side-cooler, .side-log { min-width: 0; }
+}
+
+/* ---------- Petits écrans / téléphone ---------- */
+@media (max-width: 820px) {
+  html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: auto; }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
+  body::after { height: 24vh; }
+
+  #app { height: auto; min-height: 100dvh; overflow: visible; }
+
+  /* Barre du haut compacte sur 3 rangées */
+  .topbar {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 7px;
+    padding: calc(8px + env(safe-area-inset-top)) 11px 9px;
+    border-radius: 0 0 22px 22px;
+  }
+  .brand { gap: 7px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 13px; font-size: 21px; box-shadow: 0 4px 0 #c43d2e, 0 8px 14px rgba(196, 61, 46, .24); }
+  .brand-name { font-size: 21px; }
+  .brand-sub { display: none; }
+  .hud-pills { display: contents; }
+  .pill { min-height: 40px; border-radius: 14px; padding: 4px 10px 4px 6px; gap: 6px; }
+  .pill-ico { width: 28px; height: 28px; border-radius: 9px; font-size: 17px; }
+  .pill-label { font-size: 8px; margin-bottom: 2px; }
+  .pill strong { font-size: 15px; }
+  .pill-money { order: 2; margin-left: auto; min-width: 0; }
+  .top-actions { order: 3; gap: 6px; }
+  .icon-btn { width: 38px; height: 38px; font-size: 17px; }
+  .pill-place { order: 4; flex: 1 1 44%; max-width: none; min-width: 0; }
+  .pill-fuel { order: 5; flex: 1 1 44%; min-width: 0; padding-bottom: 7px; }
+  .vitals { order: 10; flex: 1 1 100%; gap: 7px; margin-top: 1px; }
+  .vital { min-width: 0; }
+  .vital-name { font-size: 9px; letter-spacing: .3px; }
+  .vital-pct { font-size: 10.5px; }
+  .vital-bar { height: 8px; }
+
+  /* Navigation fixe en bas */
+  .sidebar { display: none; }
+  .shell { display: block; padding: 8px 9px 4px; }
+  #views { min-height: 50vh; }
+  .view { height: auto; }
+  .view-inner { height: auto; overflow: visible; padding: 2px 1px 16px; scrollbar-gutter: auto; }
+  .mobile-nav {
+    position: fixed; left: 9px; right: 9px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 60;
+    display: flex; align-items: stretch; gap: 2px;
+    padding: 5px 4px; background: rgba(255, 253, 247, .95);
+    border: 1.5px solid rgba(13, 43, 69, .1); border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(8, 41, 70, .24);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .mobile-nav .nav-btn { flex: 1 1 0; min-width: 0; padding: 6px 1px 5px; gap: 3px; border-radius: 16px; font-size: 10px; letter-spacing: 0; }
+  .mobile-nav .nav-ico { font-size: 21px; filter: none; }
+  .mobile-nav .nav-btn.active { box-shadow: 0 3px 0 #076270, 0 5px 10px rgba(11, 127, 143, .24); }
+  .mobile-nav .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  /* Pêche */
+  .peche-grid { padding: 0 0 12px; gap: 12px; }
+  .scene-card { height: clamp(420px, 64vh, 580px); min-height: 420px; border-radius: 25px; border-width: 2.5px; }
+  .scene-top { top: 10px; left: 10px; right: 10px; }
+  .scene-chip { padding: 6px 11px; font-size: 13px; }
+  .scene-phase { font-size: 10.5px; padding: 6px 9px; }
+  .scene-hint {
+    top: 51px; width: max-content; max-width: calc(100% - 18px);
+    padding: 6px 11px; gap: 5px; font-size: 11px; white-space: nowrap; border-radius: 15px; line-height: 1.25;
+    overflow: hidden;
+  }
+  .scene-hint .hint-full { display: none; }
+  .scene-hint .hint-short { display: inline; }
+  .scene-hint i { display: inline; }
+  .fight-hud { top: 50px; width: calc(100% - 18px); padding: 9px 11px 10px; gap: 6px; border-radius: 17px; }
+  .fight-name { font-size: 14.5px; }
+  .fight-name.small { font-size: 10px; }
+  .fight-sub { font-size: 10.5px; }
+  .fight-pct { font-size: 13px; }
+  .fight-hud .meter { height: 11px; }
+  .fight-hud .meter-gauge { height: 15px; }
+  .boss-banner { top: 66px; padding: 12px 14px 13px; border-radius: 20px; width: calc(100% - 20px); }
+  .boss-banner em { font-size: 11.5px; }
+  .scene-action { bottom: 10px; width: calc(100% - 16px); gap: 6px; }
+  .action-btn { min-width: 0; width: auto; max-width: 100%; padding: 8px 20px 8px 10px; gap: 9px; border-width: 2.5px; }
+  .action-ico { width: 38px; height: 38px; font-size: 21px; }
+  .action-label { font-size: 19px; }
+  .action-sub { font-size: 10.5px; }
+  .action-notice { padding: 8px 11px; font-size: 12px; border-radius: 14px; }
+
+  .fish-side { padding: 0 1px 4px; }
+  .side-stack { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .side-stack .panel { padding: 14px 14px 13px; border-radius: 22px; }
+  .boss-art { width: 124px; height: 90px; }
+  .boss-art canvas { width: 124px !important; height: 90px !important; }
+  .boss-info strong { font-size: 18px; }
+
+  /* Titres de page */
+  .page-head { flex-direction: column; align-items: flex-start; gap: 9px; margin: 1px 1px 12px; padding: 2px 2px 0; }
+  .page-head h2 { font-size: 26px; }
+  .page-head p { font-size: 13px; }
+  .page-head-badge { padding: 6px 12px 6px 8px; border-radius: 16px; gap: 8px; align-self: flex-start; }
+  .page-head-badge > span { width: 34px; height: 34px; font-size: 19px; border-radius: 11px; }
+  .page-head-badge strong { font-size: 16.5px; }
+
+  /* Carte : la carte devient glissable horizontalement */
+  .map-layout { gap: 11px; }
+  .map-main, .map-side { gap: 11px; }
+  .map-card { padding: 7px 7px 8px; border-radius: 22px; }
+  .map-svg-wrap { border-radius: 17px; }
+  .map-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; border-radius: 17px; }
+  .map-scroll .sea-map { min-width: 650px; }
+  .map-swipe-tip { display: block; }
+  .map-legend { padding: 8px 4px 1px; font-size: 10.5px; gap: 4px 10px; }
+  .map-status { top: 8px; padding: 7px 12px 7px 9px; gap: 8px; border-radius: 15px; }
+  .map-status strong { font-size: 13.5px; }
+  .map-status small { font-size: 10.5px; }
+  .dest-card { flex-wrap: wrap; padding: 9px 10px; gap: 8px 9px; }
+  .dest-ico { width: 44px; height: 44px; font-size: 24px; border-radius: 14px; }
+  .dest-info strong { font-size: 16px; }
+  .dest-right { flex-direction: row; align-items: center; flex-basis: 100%; justify-content: space-between; max-width: none; padding-left: 53px; }
+  .dest-right small { text-align: left; font-size: 10.5px; }
+  .station-card, .depart-panel { padding: 14px; }
+
+  /* Boutique */
+  .shop-tabs { gap: 6px; margin-bottom: 11px; overflow-x: auto; flex-wrap: nowrap; padding: 2px 1px 5px; }
+  .shop-tab { flex: 0 0 auto; padding: 8px 13px; font-size: 14.5px; }
+  .shop-tab span { font-size: 17px; }
+  .item-grid, .bait-shop-grid, .car-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .item-card { padding: 13px; border-radius: 21px; }
+  .market-panel { padding: 13px; }
+  .market-row { padding: 8px; gap: 8px; }
+  .market-art { width: 72px; height: 54px; }
+  .market-art canvas { width: 72px !important; height: 54px !important; }
+  .market-value { font-size: 19px; }
+  .market-actions { flex-basis: 100%; }
+  .market-actions .btn { flex: 1; }
+  .market-head .btn { width: 100%; }
+
+  /* Casino */
+  .roulette-panel { padding: 14px 13px 14px; }
+  .wheel-ring { width: min(300px, 74vw); }
+  .bet-panel { padding: 14px; }
+  .bet-fish-list { max-height: none; overflow: visible; }
+  .casino-tip { margin-top: 10px; }
+
+  /* Maison */
+  .home-hero-top { min-height: 138px; padding: 14px 14px 6px; }
+  .home-hero-title h3 { font-size: 23px; }
+  .home-hero-title p { font-size: 12px; }
+  .home-house-emoji { font-size: 70px; right: 18%; }
+  .home-sun { width: 40px; height: 40px; right: 22px; top: 16px; }
+  .vitals-big { gap: 6px; padding: 2px 12px 10px; }
+  .vital-big { padding: 8px 8px; border-radius: 14px; }
+  .vital-big-head { gap: 4px; flex-wrap: wrap; }
+  .vital-big-head strong { font-size: 12.5px; }
+  .vital-big-head b { font-size: 12px; }
+  .home-rest-row { padding: 0 12px 13px; }
+  .home-rest-row .btn { flex-basis: 100%; }
+  .meal-card { flex-wrap: wrap; }
+  .meal-main { flex-basis: calc(100% - 60px); }
+  .meal-card .btn { flex: 1 1 100%; max-width: none; }
+  .coll-fish { width: 72px; }
+  .coll-fish canvas { width: 66px !important; height: 47px !important; }
+  .coll-fish.boss { width: 100px; }
+  .coll-fish span { font-size: 9px; }
+  .houses-head { padding: 4px 2px 8px; }
+
+  /* Garage */
+  .garage-hero { grid-template-columns: minmax(0, 1fr); gap: 11px; padding: 11px; border-radius: 22px; }
+  .garage-scene { height: 150px; }
+  .garage-car { font-size: 76px; }
+  .garage-info { padding: 0 3px 3px; }
+
+  /* Toasts et modales */
+  #toastStack { top: auto; bottom: calc(86px + env(safe-area-inset-bottom)); width: 94vw; gap: 6px; }
+  .toast { font-size: 13px; padding: 9px 12px; border-radius: 14px; }
+  .modal-root { padding: 10px; }
+  .modal-card { padding: 20px 15px 17px; border-radius: 26px; max-height: calc(100dvh - 20px); }
+  .modal-card h2 { font-size: 27px; }
+  .lead { font-size: 14px; }
+  .welcome-modal h2 { font-size: 36px; }
+  .welcome-grid { gap: 7px; }
+  .welcome-item { padding: 8px 9px; border-radius: 14px; }
+  .welcome-item p { font-size: 11.5px; }
+  .welcome-gift { font-size: 11.5px; }
+  .catch-art { height: 146px; margin-top: 0; }
+  .catch-art canvas { width: 220px !important; height: 141px !important; }
+  .boss-win-art canvas { width: 220px !important; height: 150px !important; }
+  .catch-stats strong { font-size: 16px; }
+  .catch-stats .value strong { font-size: 18px; }
+  .modal-help .modal-actions .btn { flex-basis: 100%; }
+  .boss-modal h2 { font-size: 28px; }
+}
+
+@media (max-width: 560px) {
+  .vitals-big { grid-template-columns: 1fr; }
+  .vital-big-head small { display: none; }
+  .catch-stats { grid-template-columns: 1fr 1fr; }
+  .catch-stats .value { grid-column: 1 / -1; }
+  .home-hero-title { max-width: 64%; }
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
+  .dest-right { padding-left: 0; }
+}
+
+@media (max-width: 380px) {
+  .brand-name { font-size: 19px; }
+  .scene-hint { font-size: 10px; gap: 4px; padding: 5px 9px; }
+  .action-label { font-size: 17.5px; }
+  .action-btn { padding-right: 15px; }
+  .scene-chip { font-size: 12px; padding: 5px 9px; }
+  .scene-phase { font-size: 9.5px; }
+  .mobile-nav .nav-btn { font-size: 9px; }
+  .coll-fish { width: 66px; }
+  .coll-fish.boss { width: 92px; }
+}
+
+/* ---------- Écrans peu hauts (paysage téléphone) ---------- */
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 980px) {
+  .scene-card { height: 420px; }
+  .topbar { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
